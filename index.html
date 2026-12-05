@@ -63,15 +63,19 @@
     }
 
     .logo-container {
-      max-width: 240px;
+      max-width: 230px;
       margin: 0 auto 6px;
+      overflow: hidden;
     }
 
     .logo-img {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 14px;
+      mix-blend-mode: multiply;
+      filter: contrast(1.22) brightness(1.03);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 62%, rgba(0, 0, 0, 0) 98%);
+      mask-image: radial-gradient(ellipse at center, #000 62%, rgba(0, 0, 0, 0) 98%);
     }
 
     .header-sub {
