@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Vera Bellezza — Pizzeria | Prenota un Tavolo</title>
+  <title>Pizzeria La Vera Bellezza — Caserta | Prenota un Tavolo</title>
   <style>
     :root {
       --bg: #f6f0e6;
@@ -14,13 +14,15 @@
       --accent-dark: #5e1510;
       --gold: #c29248;
       --border: #e4d8c8;
+      --whatsapp: #1f5a3a;
+      --call: #9e2a2b;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 22px 14px 48px;
+      padding: 20px 14px 48px;
       font-family: Georgia, "Times New Roman", serif;
       background:
         radial-gradient(circle at top center, rgba(194, 146, 72, 0.16), transparent 50%),
@@ -30,103 +32,95 @@
     }
 
     .wrap {
-      max-width: 520px;
+      max-width: 500px;
       margin: 0 auto;
     }
 
     .card {
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 24px;
-      box-shadow: 0 18px 40px rgba(36, 27, 23, 0.09);
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(36, 27, 23, 0.1);
       overflow: hidden;
+    }
+
+    .top-bar {
+      background: #2b1a16;
+      color: #f6ead6;
+      text-align: center;
+      padding: 10px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
     }
 
     .header {
       text-align: center;
-      padding: 28px 22px 22px;
-      background: linear-gradient(180deg, #2b1a16 0%, #42221b 100%);
-      color: #fdf8f0;
-      border-bottom: 3px solid var(--gold);
+      padding: 22px 20px 18px;
+      background: #fffdf9;
+      border-bottom: 2px solid var(--border);
     }
 
-    .eyebrow {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: #e9c78b;
-      margin-bottom: 8px;
+    .logo-container {
+      max-width: 220px;
+      margin: 0 auto 8px;
     }
 
-    h1 {
+    .logo-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .header-sub {
       margin: 0;
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      line-height: 1.15;
-    }
-
-    .subtitle {
-      margin: 6px 0 0;
-      font-style: italic;
-      font-size: 16px;
-      color: #eadcc8;
-    }
-
-    .location-pill {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(233, 199, 139, 0.45);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 11.5px;
-      color: #f4e6cf;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      letter-spacing: 0.6px;
     }
 
     .body {
-      padding: 22px 20px 24px;
+      padding: 20px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     .intro {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-size: 13.5px;
-      line-height: 1.5;
+      line-height: 1.48;
       color: var(--muted);
       text-align: center;
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 11px;
     }
 
     label {
       display: block;
       font-size: 12px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
       color: var(--accent-dark);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 12px 13px;
+      padding: 11px 12px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: #ffffff;
       color: var(--ink);
-      font-size: 15px;
+      font-size: 14.5px;
       font-family: inherit;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -139,24 +133,24 @@
 
     textarea {
       resize: vertical;
-      min-height: 74px;
+      min-height: 72px;
     }
 
     .experience-chips {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
     .chip-btn {
-      padding: 10px 10px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #faf5ed;
-      color: var(--ink);
+      padding: 11px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: #fffdf9;
+      color: var(--accent-dark);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       text-align: center;
       transition: all 0.15s ease;
@@ -169,37 +163,58 @@
     }
 
     .info-box {
-      background: #f9f3e8;
+      background: #f5efe4;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
       font-size: 12px;
       line-height: 1.45;
       color: var(--muted);
-      margin: 16px 0;
+      margin: 14px 0 18px;
     }
 
     .info-box strong {
       color: var(--ink);
     }
 
-    .submit-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 15px 18px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #ffffff;
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(140, 35, 28, 0.28);
-      transition: transform 0.15s ease;
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
     }
 
-    .submit-btn:hover {
+    .action-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 18px;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .action-btn:hover {
       transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #215e3d, var(--whatsapp));
+      box-shadow: 0 8px 18px rgba(31, 90, 58, 0.25);
+    }
+
+    .btn-call {
+      background: linear-gradient(135deg, var(--call), var(--accent-dark));
+      box-shadow: 0 8px 18px rgba(158, 42, 43, 0.25);
     }
 
     .footer-note {
@@ -213,31 +228,36 @@
 <body>
   <div class="wrap">
     <div class="card">
+      <div class="top-bar">Pizzeria La Vera Bellezza - Caserta • Prenotazioni</div>
+
       <header class="header">
-        <div class="eyebrow">Caserta • Pizzeria</div>
-        <h1>La Vera Bellezza</h1>
-        <p class="subtitle">Viaggi e Narrazione</p>
-        <span class="location-pill">Prenotazione Tavoli in Pizzeria</span>
+        <div class="logo-container">
+          <svg viewBox="0 0 320 155" class="logo-img" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M160 12 C166 10, 170 15, 171 19 C172 24, 166 30, 162 27 C158 24, 163 17, 168 15 C175 13, 180 21, 176 28 C172 35, 159 37, 154 29 C148 20, 159 8, 172 6 C185 4, 193 18, 182 29 C171 40, 149 38, 144 21 C138 4, 162 -7, 183 2 C205 11, 204 36, 183 45 C169 51, 153 45, 148 37" stroke="#5e1510" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M112 72 Q134 50, 158 64 T214 70" stroke="#5e1510" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <path d="M192 69 C203 72, 219 78, 245 75" stroke="#5e1510" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <text x="160" y="105" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-style="italic" font-weight="bold" fill="#5e1510" text-anchor="middle">La Vera Bellezza</text>
+            <text x="160" y="129" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="600" fill="#241b17" letter-spacing="1.4" text-anchor="middle">ristorante - pizzeria</text>
+          </svg>
+        </div>
+        <p class="header-sub">Pizzeria • Caserta</p>
       </header>
 
       <div class="body">
         <p class="intro">
-          Compila i campi qui sotto: invierai subito la richiesta su WhatsApp alla pizzeria e ti daremo conferma il prima possibile.
+          Scegli l'esperienza e prenota. Puoi inviare la richiesta su WhatsApp o chiamarci direttamente per riservare il tuo tavolo.
         </p>
 
         <form id="bookingForm">
-          <div class="field">
-            <label>Tipo di prenotazione</label>
-            <div class="experience-chips">
-              <button type="button" class="chip-btn active" data-value="Tavolo in Pizzeria">🍕 Tavolo Pizzeria</button>
-              <button type="button" class="chip-btn" data-value="Tavolo Serata / Evento">✨ Serata / Evento</button>
-            </div>
-            <input type="hidden" id="tipoEsperienza" value="Tavolo in Pizzeria" />
+          <div class="experience-chips">
+            <button type="button" class="chip-btn active" data-value="Tavolo in Pizzeria">🍕 Tavolo Pizzeria</button>
+            <button type="button" class="chip-btn" data-value="Tavolo Serata / Evento">✨ Serata / Evento</button>
           </div>
+          <input type="hidden" id="tipoEsperienza" value="Tavolo in Pizzeria" />
 
           <div class="field">
             <label for="nome">Nome e Cognome *</label>
-            <input type="text" id="nome" placeholder="Es. Luca Bianchi" required />
+            <input type="text" id="nome" placeholder="Nome e Cognome *" required />
           </div>
 
           <div class="row-2">
@@ -250,6 +270,14 @@
               <label for="ora">Orario *</label>
               <select id="ora" required>
                 <option value="">Scegli orario</option>
+                <optgroup label="Mattina">
+                  <option value="09:30">09:30</option>
+                  <option value="10:00">10:00</option>
+                  <option value="10:30">10:30</option>
+                  <option value="11:00">11:00</option>
+                  <option value="11:30">11:30</option>
+                  <option value="12:00">12:00</option>
+                </optgroup>
                 <optgroup label="Sera (1° Turno)">
                   <option value="19:30">19:30</option>
                   <option value="20:00">20:00</option>
@@ -281,21 +309,30 @@
 
             <div class="field">
               <label for="telefono">Tuo Cellulare *</label>
-              <input type="tel" id="telefono" placeholder="Es. 333 1234567" required />
+              <input type="tel" id="telefono" placeholder="Tuo Cellulare *" required />
             </div>
           </div>
 
           <div class="field">
             <label for="note">Note, intolleranze o richieste (facoltativo)</label>
-            <textarea id="note" placeholder="Es. impasto senza glutine/integrale, intolleranze, seggiolone, compleanno..."></textarea>
+            <textarea id="note" placeholder="Note, intolleranze o richieste (facoltativo)"></textarea>
           </div>
 
           <div class="info-box">
-            <strong>Info utile:</strong> la prenotazione è valida dopo la conferma su WhatsApp da parte della pizzeria. Per tavolate numerose o richieste particolari indicalo nelle note.
+            <strong>Info utile:</strong> la prenotazione è valida dopo la conferma da parte della pizzeria. Per tavolate numerose o richieste particolari indicalo nelle note.
           </div>
 
-          <button type="submit" class="submit-btn">Prenota Tavolo su WhatsApp</button>
-          <p class="footer-note">Gratuito • Conferma diretta via WhatsApp</p>
+          <div class="btn-group">
+            <button type="submit" class="action-btn btn-whatsapp">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.515 2.266 2.27 3.507 5.289 3.507 8.494-.002 6.66-5.338 11.997-11.947 11.997-2.006-.001-3.978-.501-5.736-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.884-6.97C16.59 1.967 14.111.943 11.486.943c-5.434 0-9.858 4.37-9.862 9.799-.001 1.8.49 3.558 1.42 5.12l-.995 3.637 3.734-.944c1.517.809 3.061 1.218 4.864 1.218zM17.471 14.39c-.318-.158-1.884-.915-2.175-1.018-.291-.104-.503-.158-.714.158-.211.318-.82.1025-1.006 1.238-.184.21-.369.237-.687.079-.318-.158-1.341-.486-2.553-1.554-.943-.829-1.58-1.854-1.765-2.17-.185-.318-.02-.489.139-.647.143-.142.318-.369.477-.553.158-.185.212-.316.318-.528.106-.211.053-.395-.027-.553-.079-.158-.714-1.688-.978-2.32-.258-.61-.52-.527-.714-.537-.184-.01-.397-.012-.61-.012s-.555.079-.846.395c-.291.318-1.11 1.053-1.11 2.569s1.11 2.977 1.268 3.188c.158.211 2.183 3.28 5.291 4.597.74.314 1.317.5 1.768.64.743.232 1.417.199 1.95.121.594-.087 1.884-.75 2.15-1.474.265-.724.265-1.343.185-1.475-.079-.133-.292-.211-.609-.372z"/></svg>
+              PRENOTA SU WHATSAPP
+            </button>
+            <a href="tel:08231543535" class="action-btn btn-call">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21.384 17.791l-3.72-3.438c-.51-.471-1.332-.471-1.843 0l-1.346 1.244c-.16.148-.372.223-.584.223s-.424-.075-.584-.223c-1.353-1.25-2.613-2.6-3.8-4.004-.15-.178-.225-.411-.225-.644s.075-.466.225-.644l1.346-1.244c.51-.471.51-1.233 0-1.704L7.228 3.916c-.51-.471-1.332-.471-1.843 0L3.526 5.617c-1.652 1.527-2.073 3.935-1.05 5.922 1.365 2.652 3.298 5.176 5.616 7.321 2.457 2.27 5.148 4.093 8.016 5.419 1.888.872 4.1.373 5.495-.916l1.781-1.646c.51-.47.51-1.232 0-1.703l.004-.225z"/></svg>
+              CHIAMA DIRETTAMENTE
+            </a>
+          </div>
+          <p class="footer-note">Gratuito • Conferma immediata del tavolo</p>
         </form>
       </div>
     </div>
@@ -315,7 +352,8 @@
     const chips = document.querySelectorAll(".chip-btn");
     const hiddenTipo = document.getElementById("tipoEsperienza");
     chips.forEach(btn => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
         chips.forEach(c => c.classList.remove("active"));
         btn.classList.add("active");
         hiddenTipo.value = btn.dataset.value;
