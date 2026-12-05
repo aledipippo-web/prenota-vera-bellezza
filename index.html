@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Vera Bellezza — Pizzeria | Prenota un Tavolo</title>
+  <style>
+    :root {
+      --bg: #f6f0e6;
+      --surface: #fffdf9;
+      --ink: #241b17;
+      --muted: #6b5b52;
+      --accent: #8c231c;
+      --accent-dark: #5e1510;
+      --gold: #c29248;
+      --border: #e4d8c8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 22px 14px 48px;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top center, rgba(194, 146, 72, 0.16), transparent 50%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(36, 27, 23, 0.09);
+      overflow: hidden;
+    }
+
+    .header {
+      text-align: center;
+      padding: 28px 22px 22px;
+      background: linear-gradient(180deg, #2b1a16 0%, #42221b 100%);
+      color: #fdf8f0;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #e9c78b;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-style: italic;
+      font-size: 16px;
+      color: #eadcc8;
+    }
+
+    .location-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(233, 199, 139, 0.45);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11.5px;
+      color: #f4e6cf;
+    }
+
+    .body {
+      padding: 22px 20px 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .intro {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(194, 146, 72, 0.18);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 74px;
+    }
+
+    .experience-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #faf5ed;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .info-box {
+      background: #f9f3e8;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: 16px 0;
+    }
+
+    .info-box strong {
+      color: var(--ink);
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(140, 35, 28, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header class="header">
+        <div class="eyebrow">Caserta • Pizzeria</div>
+        <h1>La Vera Bellezza</h1>
+        <p class="subtitle">Viaggi e Narrazione</p>
+        <span class="location-pill">Prenotazione Tavoli in Pizzeria</span>
+      </header>
+
+      <div class="body">
+        <p class="intro">
+          Compila i campi qui sotto: invierai subito la richiesta su WhatsApp alla pizzeria e ti daremo conferma il prima possibile.
+        </p>
+
+        <form id="bookingForm">
+          <div class="field">
+            <label>Tipo di prenotazione</label>
+            <div class="experience-chips">
+              <button type="button" class="chip-btn active" data-value="Tavolo in Pizzeria">🍕 Tavolo Pizzeria</button>
+              <button type="button" class="chip-btn" data-value="Tavolo Serata / Evento">✨ Serata / Evento</button>
+            </div>
+            <input type="hidden" id="tipoEsperienza" value="Tavolo in Pizzeria" />
+          </div>
+
+          <div class="field">
+            <label for="nome">Nome e Cognome *</label>
+            <input type="text" id="nome" placeholder="Es. Luca Bianchi" required />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="data">Data *</label>
+              <input type="date" id="data" required />
+            </div>
+
+            <div class="field">
+              <label for="ora">Orario *</label>
+              <select id="ora" required>
+                <option value="">Scegli orario</option>
+                <optgroup label="Sera (1° Turno)">
+                  <option value="19:30">19:30</option>
+                  <option value="20:00">20:00</option>
+                  <option value="20:30">20:30</option>
+                </optgroup>
+                <optgroup label="Sera (2° Turno)">
+                  <option value="21:00">21:00</option>
+                  <option value="21:30">21:30</option>
+                  <option value="22:00">22:00</option>
+                  <option value="22:30">22:30</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="persone">Persone al Tavolo *</label>
+              <select id="persone" required>
+                <option value="2 persone" selected>2 persone</option>
+                <option value="1 persona">1 persona</option>
+                <option value="3 persone">3 persone</option>
+                <option value="4 persone">4 persone</option>
+                <option value="5 persone">5 persone</option>
+                <option value="6 persone">6 persone</option>
+                <option value="7+ persone (tavolata)">7+ persone (tavolata)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="telefono">Tuo Cellulare *</label>
+              <input type="tel" id="telefono" placeholder="Es. 333 1234567" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="note">Note, intolleranze o richieste (facoltativo)</label>
+            <textarea id="note" placeholder="Es. impasto senza glutine/integrale, intolleranze, seggiolone, compleanno..."></textarea>
+          </div>
+
+          <div class="info-box">
+            <strong>Info utile:</strong> la prenotazione è valida dopo la conferma su WhatsApp da parte della pizzeria. Per tavolate numerose o richieste particolari indicalo nelle note.
+          </div>
+
+          <button type="submit" class="submit-btn">Prenota Tavolo su WhatsApp</button>
+          <p class="footer-note">Gratuito • Conferma diretta via WhatsApp</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "393389743948";
+
+    const dateInput = document.getElementById("data");
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    dateInput.min = `${yyyy}-${mm}-${dd}`;
+    dateInput.value = `${yyyy}-${mm}-${dd}`;
+
+    const chips = document.querySelectorAll(".chip-btn");
+    const hiddenTipo = document.getElementById("tipoEsperienza");
+    chips.forEach(btn => {
+      btn.addEventListener("click", () => {
+        chips.forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        hiddenTipo.value = btn.dataset.value;
+      });
+    });
+
+    function formatDateIT(isoDate) {
+      if (!isoDate) return "";
+      const [y, m, d] = isoDate.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const tipo = hiddenTipo.value;
+      const nome = document.getElementById("nome").value.trim();
+      const data = formatDateIT(document.getElementById("data").value);
+      const ora = document.getElementById("ora").value;
+      const persone = document.getElementById("persone").value;
+      const telefono = document.getElementById("telefono").value.trim();
+      const note = document.getElementById("note").value.trim();
+
+      let msg = `Buongiorno pizzeria *La Vera Bellezza*, vorrei prenotare un tavolo:\n\n`;
+      msg += `• *Tipo:* ${tipo}\n`;
+      msg += `• *Nome:* ${nome}\n`;
+      msg += `• *Data:* ${data}\n`;
+      msg += `• *Orario:* ${ora}\n`;
+      msg += `• *Persone:* ${persone}\n`;
+      msg += `• *Telefono:* ${telefono}\n`;
+      if (note) {
+        msg += `• *Note:* ${note}\n`;
+      }
+      msg += `\nResto in attesa di conferma, grazie!`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
